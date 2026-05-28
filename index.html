@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>UK Building Regulations · Tools</title>
+<meta name="description" content="Practical, single-purpose checkers for everyday UK Building Regulations questions. Free, open source, no tracking.">
+<style>
+  :root {
+    --bg: #faf8f5;
+    --card: #ffffff;
+    --ink: #1a1a1a;
+    --ink-soft: #5a5a5a;
+    --ink-faint: #8a8580;
+    --rule: #d8d2c4;
+    --hair: #ebe7dc;
+    --accent: #2d5a5a;
+    --accent-hover: #1e4040;
+    --accent-soft: #eef3f2;
+    --soon: #b0a890;
+    --shadow: 0 1px 0 rgba(26,26,26,0.04), 0 2px 12px rgba(26,26,26,0.05);
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", "Inter", Roboto, "Helvetica Neue", Arial, sans-serif;
+    color: var(--ink);
+    background: var(--bg);
+    line-height: 1.6;
+    font-size: 16px;
+    font-feature-settings: "ss01", "kern";
+  }
+  h1, h2, h3 {
+    font-family: ui-serif, Georgia, "Times New Roman", "Cambria", serif;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+    line-height: 1.2;
+    color: var(--ink);
+  }
+  a {
+    color: var(--accent);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+  }
+  a:hover { color: var(--accent-hover); }
+  a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+  header.masthead {
+    border-bottom: 1px solid var(--hair);
+  }
+  header.masthead .wrap {
+    max-width: 880px;
+    margin: 0 auto;
+    padding: 22px 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  header.masthead .mark {
+    font-family: ui-serif, Georgia, serif;
+    font-style: italic;
+    font-size: 18px;
+  }
+  header.masthead .ref {
+    font-size: 12px;
+    color: var(--ink-faint);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  main {
+    max-width: 880px;
+    margin: 0 auto;
+    padding: 48px 24px 60px;
+  }
+
+  .hero { margin-bottom: 56px; }
+  .eyebrow {
+    font-size: 12px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin: 0 0 14px 0;
+  }
+  h1 { font-size: 44px; margin: 0 0 16px 0; max-width: 18ch; }
+  .lead {
+    font-size: 20px;
+    line-height: 1.55;
+    color: var(--ink-soft);
+    margin: 0;
+    max-width: 56ch;
+  }
+
+  .section-title {
+    font-size: 11px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+    margin: 0 0 18px 0;
+    font-family: inherit;
+    font-weight: 600;
+  }
+
+  .tools {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-bottom: 56px;
+  }
+  @media (max-width: 640px) { .tools { grid-template-columns: 1fr; } }
+
+  .tool {
+    display: flex;
+    flex-direction: column;
+    padding: 28px 28px 24px;
+    background: var(--card);
+    border: 1px solid var(--hair);
+    border-radius: 4px;
+    box-shadow: var(--shadow);
+    text-decoration: none;
+    color: var(--ink);
+    transition: border-color 120ms, transform 120ms, box-shadow 120ms;
+    min-height: 200px;
+  }
+  .tool:hover {
+    border-color: var(--accent);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 24px rgba(45, 90, 90, 0.08), 0 1px 0 rgba(26,26,26,0.04);
+  }
+  .tool .tag {
+    display: inline-block;
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 12px;
+    font-weight: 600;
+    font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  }
+  .tool h2 {
+    font-size: 22px;
+    margin: 0 0 8px 0;
+    color: var(--ink);
+  }
+  .tool .desc {
+    font-size: 14px;
+    line-height: 1.55;
+    color: var(--ink-soft);
+    margin: 0 0 20px 0;
+    flex-grow: 1;
+  }
+  .tool .meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 12px;
+    color: var(--ink-faint);
+    border-top: 1px solid var(--hair);
+    padding-top: 14px;
+  }
+  .tool .arrow {
+    color: var(--accent);
+    font-size: 16px;
+    transition: transform 120ms;
+  }
+  .tool:hover .arrow { transform: translateX(4px); }
+
+  .tool.soon {
+    cursor: default;
+    background: var(--bg);
+    border-style: dashed;
+    border-color: var(--soon);
+    box-shadow: none;
+  }
+  .tool.soon:hover {
+    transform: none;
+    border-color: var(--soon);
+    box-shadow: none;
+  }
+  .tool.soon .tag { color: var(--soon); }
+  .tool.soon h2 { color: var(--ink-soft); }
+  .tool.soon .arrow { display: none; }
+
+  .principles {
+    background: var(--card);
+    border: 1px solid var(--hair);
+    border-radius: 4px;
+    padding: 32px;
+    margin-bottom: 32px;
+  }
+  .principles ul {
+    margin: 0;
+    padding-left: 22px;
+  }
+  .principles li {
+    margin-bottom: 8px;
+    line-height: 1.55;
+    color: var(--ink);
+  }
+  .principles li strong { color: var(--ink); }
+
+  footer.site {
+    border-top: 1px solid var(--hair);
+    padding: 32px 24px 24px;
+    margin-top: 40px;
+    font-size: 13px;
+    color: var(--ink-faint);
+    line-height: 1.6;
+  }
+  footer.site .wrap {
+    max-width: 880px;
+    margin: 0 auto;
+  }
+  footer.site p { margin: 0 0 8px 0; }
+
+  .small { font-size: 13px; color: var(--ink-soft); }
+</style>
+</head>
+<body>
+
+<header class="masthead">
+  <div class="wrap">
+    <div class="mark">UK&nbsp;Building&nbsp;Regulations · Tools</div>
+    <div class="ref">Free · Open source · No tracking</div>
+  </div>
+</header>
+
+<main>
+
+  <div class="hero">
+    <p class="eyebrow">Self-Assessment Tools</p>
+    <h1>Practical checkers for everyday compliance questions.</h1>
+    <p class="lead">A small, growing series of single-purpose tools that walk you through one Building Regulations question at a time. Pick a tool, answer a few questions, get a clear indicative result with citations and the likely next step.</p>
+  </div>
+
+  <h2 class="section-title">Tools</h2>
+
+  <div class="tools">
+
+    <a class="tool" href="https://cowballwong.github.io/uk-reg3-checker/">
+      <span class="tag">Reg 3 · live</span>
+      <h2>Is it building work?</h2>
+      <p class="desc">Walks you through the nine sub-clauses of Regulation 3, the material-alteration test in Reg 3(2)/(3), and the change-of-use test in Reg 5. Tells you whether your scope needs Building Control approval.</p>
+      <div class="meta">
+        <span>10 branches · ~2-4 layers each</span>
+        <span class="arrow">→</span>
+      </div>
+    </a>
+
+    <a class="tool" href="https://cowballwong.github.io/uk-cps-checker/">
+      <span class="tag">CPS · live</span>
+      <h2>Can my installer self-certify?</h2>
+      <p class="desc">Tells you whether your installer can certify their own work under a Competent Person Scheme (Gas Safe, NICEIC, MCS, FENSA, HETAS, OFTEC, REFCOM, etc.) or whether you still need to involve Building Control.</p>
+      <div class="meta">
+        <span>8 categories · scheme + caveats</span>
+        <span class="arrow">→</span>
+      </div>
+    </a>
+
+    <div class="tool soon">
+      <span class="tag">Reg 4 · planned</span>
+      <h2>PCI checker</h2>
+      <p class="desc">Pre-Construction Information requirements under CDM 2015 Reg 4 — what the Principal Designer must capture and pass on to the Principal Contractor.</p>
+      <div class="meta">
+        <span>Coming soon</span>
+      </div>
+    </div>
+
+    <div class="tool soon">
+      <span class="tag">Reg 38 · planned</span>
+      <h2>Fire info at handover</h2>
+      <p class="desc">What fire safety information must be passed to the Responsible Person on completion of a building project (BR 2010 Reg 38, post-Grenfell amendments).</p>
+      <div class="meta">
+        <span>Coming soon</span>
+      </div>
+    </div>
+
+  </div>
+
+  <h2 class="section-title">Design principles</h2>
+
+  <div class="principles">
+    <ul>
+      <li><strong>Single-purpose.</strong> Each tool answers one question well, not many questions vaguely.</li>
+      <li><strong>Standalone.</strong> Each tool is one HTML file with no framework, CDN, or build step. Saves cleanly to disk and works offline.</li>
+      <li><strong>Mobile-first.</strong> Built for use on site, on a phone, with your hands cold.</li>
+      <li><strong>Plain English + citations.</strong> Result pages tell you what to do next AND show you the regulatory source you can verify yourself.</li>
+      <li><strong>Indicative only.</strong> These are not legal advice and not a determination by a Building Control Body. They help you ask the right question; a qualified professional answers it.</li>
+      <li><strong>No tracking, no cookies, no analytics.</strong> Nothing is sent anywhere. Open source, MIT licensed.</li>
+    </ul>
+  </div>
+
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <p>Built by an architect for architects, contractors, homeowners, and anyone planning UK building work. Tools cover the Building Regulations 2010 in force in England (and largely Wales). Higher-Risk Buildings under the Building Safety Act 2022 follow a separate Gateway regime via the Building Safety Regulator.</p>
+    <p class="small">Open source — <a href="https://github.com/cowballwong" rel="noopener">github.com/cowballwong</a>. MIT licensed.</p>
+  </div>
+</footer>
+
+</body>
+</html>
